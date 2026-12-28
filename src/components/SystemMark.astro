@@ -1,0 +1,36 @@
+---
+// Official RTS AI product marks, geometry copied verbatim from the brand SVGs:
+//   And/Or  — the split-circle anchor mark from the brand/derived day icon
+//   Mercury — brand/icon-suite/mercury-a-day.svg (Diagonal Trace M)
+//   Athena  — brand/icon-suite/athena-day.svg (Classical Column A)
+// Primary shapes use var(--text); accent shapes use each product's v4 identity color.
+interface Props {
+  system: 'and-or' | 'mercury' | 'athena';
+  size?: 'card' | 'header';
+  class?: string;
+}
+const { system, size = 'card', class: className } = Astro.props;
+---
+{system === 'and-or' && (
+  <svg class:list={['system-mark', 'is-ao', `is-${size}`, className]} viewBox="3.5 3.5 120 120" aria-hidden="true" focusable="false">
+    <g transform="translate(2 21)">
+      <path d="M19 67A48 48 0 0 1 86 0L19 67Z" class="mark-primary" />
+      <path d="M37 85A48 48 0 0 0 104 18L37 85Z" class="mark-accent" />
+    </g>
+  </svg>
+)}
+{system === 'mercury' && (
+  <svg class:list={['system-mark', 'is-mercury', `is-${size}`, className]} viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <path d="M10 14 L22 14 L43.404 35.404 L34.919 43.889 L22 30.971 L22 84 L10 84 Z" class="mark-primary" />
+    <path d="M39.515 48.485 L74 14 L86 14 L86 84 L74 84 L74 30.971 L48 56.971 Z" class="mark-accent" />
+    <path d="M30.5 48.663 L48 66.163 L65.5 48.663 L65.5 59.977 L48 77.477 L30.5 59.977 Z" class="mark-accent" />
+  </svg>
+)}
+{system === 'athena' && (
+  <svg class:list={['system-mark', 'is-athena', `is-${size}`, className]} viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <path d="M6 88 L48 8 L57.606 26.298 L49.459 34.444 L48 31.664 L18.424 88 Z" class="mark-primary" />
+    <path d="M60.771 32.325 L90 88 L77.576 88 L52.624 40.472 Z" class="mark-accent" />
+    <path d="M37.2 57 L58.8 57 L58.8 60.8 L37.2 60.8 Z M38.3 60.8 L57.7 60.8 L55.2 64.6 L40.8 64.6 Z M37.5 84.2 L58.5 84.2 L58.5 88 L37.5 88 Z" class="mark-accent" />
+    <path d="M40.8 66.4 L55.2 66.4 L55.2 82.4 L40.8 82.4 Z M44.05 68.4 L46.55 68.4 L46.55 80.4 L44.05 80.4 Z M49.45 68.4 L51.95 68.4 L51.95 80.4 L49.45 80.4 Z" fill-rule="evenodd" class="mark-accent" />
+  </svg>
+)}

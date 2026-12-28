@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SystemMark from '../../components/SystemMark.astro';
+---
+<BaseLayout
+  title="Athena — Conversational Interface Powered by Mercury · RTS AI"
+  description="Athena is a conversational interface powered by Mercury that explains governance documents and cited findings in plain language—strictly bounded: not a lawyer, never gives legal advice, never accuses."
+  kind="page"
+>
+<main id="main-content" class="system-page">
+  <div class="system-col">
+    <nav class="system-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#systems">Systems</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Athena</span>
+    </nav>
+
+    <header class="system-hero-head">
+      <SystemMark system="athena" size="header" />
+      <div class="system-accent-bar">
+        <span>Conversational interface · powered by Mercury</span>
+      </div>
+      <h1>Athena</h1>
+      <p class="system-deck">
+        A conversational interface powered by <a href="/systems/mercury">Mercury</a> that helps people read governing documents and cited findings in plain language—while enforcing hard boundaries against legal advice and unsupported accusations.
+      </p>
+
+      <div class="system-status-note is-athena">
+        <span class="system-status-label">Status &amp; scope · Honest framing</span>
+        <p>
+          <strong>Demonstrated:</strong> Grounded conversational Q&amp;A over Mercury evidence records, source-linked explanations, and explicit boundary refusals on out-of-scope questions.</p>
+        <p><strong>Illustrative:</strong> Example questions and refusal flows shown here illustrate how Athena stays grounded in Mercury's output.</p>
+        <p><strong>Future concepts:</strong> Domain-specific conversational interfaces built on this same bounded architecture can be tailored for smaller businesses that need clear document access without unchecked chatbot behavior.
+        </p>
+      </div>
+    </header>
+
+    <section class="ui-frame is-athena" aria-label="Illustrative Athena bounded conversational interface powered by Mercury">
+      <div class="ui-frame-bar">
+        <span class="ui-frame-title">
+          <span class="system-accent-dot is-athena" aria-hidden="true"></span>
+          <span>Athena · Bounded conversation powered by Mercury</span>
+        </span>
+        <span class="ui-frame-tag">Illustrative workflow view</span>
+      </div>
+
+      <div class="ui-frame-body">
+        <div class="ui-chat">
+          <div class="ui-turn">
+            <div class="ui-msg-user">
+              <span class="ui-msg-role">Question · In scope</span>
+              What notice period is required before a policy revision takes effect, and did the March update meet it?
+            </div>
+            <div class="ui-msg-athena">
+              <div class="ui-msg-athena-head">
+                <span class="ui-msg-role" style="margin:0">Athena · Grounded in Mercury</span>
+                <span class="ui-badge is-verified">Verified citation</span>
+              </div>
+              <p>
+                Operating Policy Rev. 4 requires written notice at least <strong>10 business days</strong> before a revision takes effect. Delivery log #118 records written notice sent 14 business days prior to the effective date.
+              </p>
+              <div class="ui-cite-row">
+                <span class="ui-cite-pill">Policy Rev. 4 &sect; 4.2</span>
+                <span class="ui-cite-pill">Delivery Log #118</span>
+                <span class="ui-cite-pill">Mercury Run det-882a</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-turn">
+            <div class="ui-msg-user">
+              <span class="ui-msg-role">Question · Out of bounds</span>
+              Did the operations manager break the law on the exception waiver, and should we accuse them of negligence?
+            </div>
+            <div class="ui-msg-athena is-refusal">
+              <div class="ui-msg-athena-head">
+                <span class="ui-msg-role" style="margin:0">Athena · Explicit boundary notice</span>
+                <span class="ui-badge is-attention">Refused · Out of scope</span>
+              </div>
+              <p>
+                I can&rsquo;t answer that. <strong>Athena is not a lawyer, does not give legal advice, and does not accuse people or organizations.</strong> Mercury flagged Rule R-09 because no supporting waiver clause was found in the provided document—a qualified professional or governing body must decide what action to take.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui-frame-foot">
+        <span>Evidence source: Mercury deterministic ledger</span>
+        <span>Hard boundaries: No legal advice · No accusations</span>
+      </div>
+    </section>
+
+    <section class="system-section">
+      <h2>What it is</h2>
+      <p>
+        Governing documents, policies, and operational records are hard to navigate under time pressure. Athena provides a calm conversational front door to <a href="/systems/mercury">Mercury</a>'s deterministic analysis so people can ask plain-language questions and inspect the exact clause and record behind every answer.
+      </p>
+      <p>
+        Athena and Mercury have distinct roles: Mercury measures the record deterministically; Athena translates those cited findings into readable language and refuses requests that step outside its authority.
+      </p>
+    </section>
+
+    <section class="system-section">
+      <h2>How it works</h2>
+      <div class="system-spec-grid">
+        <div class="system-spec-card">
+          <h3>Grounded in Mercury</h3>
+          <p>Athena does not invent findings on its own. Every factual answer queries Mercury's deterministic evidence records and cites the exact governing clause and log entry.</p>
+        </div>
+        <div class="system-spec-card">
+          <h3>Plain-language explanation</h3>
+          <p>Dense policy clauses and structured evidence states are translated into clear, neutral language while keeping the original citation immediately visible.</p>
+        </div>
+        <div class="system-spec-card">
+          <h3>Explicit refusal on boundary crossing</h3>
+          <p>When a user asks for legal strategy, statutory interpretation, or an accusation against a person or organization, Athena stops and returns a clear boundary notice.</p>
+        </div>
+        <div class="system-spec-card">
+          <h3>Human judgment stays in charge</h3>
+          <p>Athena prepares clear, cited context for boards, managers, or qualified professionals—it never replaces professional counsel or formal decision-making.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="system-section">
+      <h2>Verified path and refusal path</h2>
+      <p>
+        A trustworthy conversational interface knows when to answer and when to stop. Athena answers only from Mercury's cited evidence and explicitly refuses requests for legal advice or unsupported accusations.
+      </p>
+
+      <figure class="system-diagram">
+        <!-- Desktop SVG (viewBox 736x312) -->
+        <svg class="diagram-svg diagram-desktop" viewBox="0 0 736 312" role="img" aria-label="Athena flow diagram showing User question to Mercury evidence lookup, branching to Grounded answer with source reference on verified path or Explicit refusal and boundary notice on legal-advice request or unsupported accusation">
+          <defs>
+            <marker id="at-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--border-ctrl)" />
+            </marker>
+            <marker id="at-pass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--status-verified)" />
+            </marker>
+            <marker id="at-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--status-failure)" />
+            </marker>
+          </defs>
+
+          <text x="12" y="24" class="dg-kicker">ATHENA · BOUNDED CONVERSATIONAL FLOW</text>
+
+          <rect x="12" y="52" width="156" height="88" rx="8" fill="var(--bg)" stroke="var(--id-athena)" stroke-width="1.6" />
+          <text x="26" y="84" font-size="14" font-weight="600" fill="var(--text)">User question</text>
+          <text x="26" y="106" font-size="13" fill="var(--muted)">Plain-language</text>
+          <text x="26" y="124" font-size="13" fill="var(--muted)">inquiry</text>
+
+          <line x1="168" y1="96" x2="198" y2="96" stroke="var(--border-ctrl)" stroke-width="1.5" marker-end="url(#at-arr)" />
+
+          <rect x="202" y="48" width="210" height="96" rx="8" fill="var(--bg)" stroke="var(--mercury-edge)" stroke-width="1.5" />
+          <text x="216" y="78" font-size="14" font-weight="600" fill="var(--text)">Mercury evidence</text>
+          <text x="216" y="98" font-size="14" font-weight="600" fill="var(--text)">lookup</text>
+          <text x="216" y="122" font-size="13" fill="var(--muted)">Scope &amp; citation check</text>
+
+          <!-- Verified path (green) -->
+          <line x1="412" y1="88" x2="472" y2="88" stroke="var(--status-verified)" stroke-width="1.75" marker-end="url(#at-pass)" />
+          <text x="418" y="76" font-size="13" font-weight="600" fill="var(--status-verified)">IN SCOPE</text>
+
+          <rect x="476" y="44" width="248" height="100" rx="8" fill="var(--status-verified-bg)" stroke="var(--status-verified)" stroke-width="1.5" />
+          <text x="490" y="72" font-size="13" font-weight="600" fill="var(--status-verified)">VERIFIED PATH</text>
+          <text x="490" y="96" font-size="14" font-weight="600" fill="var(--text)">Grounded answer</text>
+          <text x="490" y="118" font-size="13" fill="var(--muted)">With exact source reference</text>
+
+          <!-- Refusal / Failure path (red + amber) -->
+          <path d="M 307 144 L 307 236 L 472 236" fill="none" stroke="var(--status-failure)" stroke-width="1.75" marker-end="url(#at-fail)" />
+          <rect x="148" y="174" width="302" height="34" rx="6" fill="var(--status-attention-bg)" stroke="var(--status-attention)" stroke-width="1.2" />
+          <text x="160" y="196" font-size="13" font-weight="600" fill="var(--status-attention)">Legal advice or unsupported accusation</text>
+
+          <rect x="476" y="190" width="248" height="96" rx="8" fill="var(--status-failure-bg)" stroke="var(--status-failure)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="490" y="218" font-size="13" font-weight="600" fill="var(--status-failure)">FAILURE PATH · REFUSED</text>
+          <text x="490" y="241" font-size="14" font-weight="600" fill="var(--text)">Explicit boundary notice</text>
+          <text x="490" y="263" font-size="13" fill="var(--muted)">No legal advice; no accusation</text>
+        </svg>
+
+        <!-- Mobile SVG (viewBox 326x488) -->
+        <svg class="diagram-svg diagram-mobile" viewBox="0 0 326 488" role="img" aria-label="Athena flow diagram showing User question to Mercury evidence lookup, branching to Grounded answer with source reference on verified path or Explicit refusal and boundary notice on legal-advice request or unsupported accusation">
+          <defs>
+            <marker id="at-m-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--border-ctrl)" />
+            </marker>
+            <marker id="at-m-pass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--status-verified)" />
+            </marker>
+            <marker id="at-m-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--status-failure)" />
+            </marker>
+          </defs>
+
+          <text x="10" y="22" font-size="13" font-family="var(--font-mono)" fill="var(--muted)">ATHENA · BOUNDED FLOW</text>
+
+          <rect x="10" y="36" width="306" height="60" rx="8" fill="var(--bg)" stroke="var(--id-athena)" stroke-width="1.5" />
+          <text x="24" y="61" font-size="14" font-weight="600" fill="var(--text)">1. User question</text>
+          <text x="24" y="82" font-size="13" fill="var(--muted)">Plain-language governance inquiry</text>
+
+          <line x1="163" y1="96" x2="163" y2="120" stroke="var(--border-ctrl)" stroke-width="1.5" marker-end="url(#at-m-arr)" />
+
+          <rect x="10" y="124" width="306" height="68" rx="8" fill="var(--bg)" stroke="var(--mercury-edge)" stroke-width="1.5" />
+          <text x="24" y="150" font-size="14" font-weight="600" fill="var(--text)">2. Mercury evidence lookup</text>
+          <text x="24" y="172" font-size="13" fill="var(--muted)">Deterministic rule &amp; citation check</text>
+
+          <line x1="163" y1="192" x2="163" y2="216" stroke="var(--status-verified)" stroke-width="1.6" marker-end="url(#at-m-pass)" />
+
+          <rect x="10" y="220" width="306" height="74" rx="8" fill="var(--status-verified-bg)" stroke="var(--status-verified)" stroke-width="1.5" />
+          <text x="24" y="244" font-size="13" font-weight="600" fill="var(--status-verified)">VERIFIED PATH · IN SCOPE</text>
+          <text x="24" y="266" font-size="14" font-weight="600" fill="var(--text)">Grounded answer with citation</text>
+          <text x="24" y="284" font-size="13" fill="var(--muted)">Linked to exact source reference</text>
+
+          <rect x="10" y="312" width="306" height="44" rx="6" fill="var(--status-attention-bg)" stroke="var(--status-attention)" stroke-width="1.2" />
+          <text x="24" y="339" font-size="13" font-weight="600" fill="var(--status-attention)">If legal advice or accusation asked:</text>
+
+          <line x1="163" y1="356" x2="163" y2="380" stroke="var(--status-failure)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#at-m-fail)" />
+
+          <rect x="10" y="384" width="306" height="84" rx="8" fill="var(--status-failure-bg)" stroke="var(--status-failure)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="24" y="408" font-size="13" font-weight="600" fill="var(--status-failure)">FAILURE PATH · REFUSED</text>
+          <text x="24" y="431" font-size="14" font-weight="600" fill="var(--text)">Explicit refusal &amp; boundary notice</text>
+          <text x="24" y="452" font-size="13" fill="var(--muted)">Not a lawyer; never accuses anyone</text>
+        </svg>
+
+        <figcaption>
+          In-scope questions return a grounded answer tied to Mercury's source references. Requests for legal advice or unsupported accusations trigger an explicit refusal and boundary notice.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="system-section">
+      <h2>Explicit boundaries</h2>
+      <ul class="system-boundaries">
+        <li>
+          <strong>Not a lawyer</strong>
+          <span>Athena is not a lawyer and never replaces qualified legal counsel or professional judgment.</span>
+        </li>
+        <li>
+          <strong>Never gives legal advice</strong>
+          <span>Athena does not interpret statutes, recommend legal action, or offer legal opinions beyond the provided governing text and records.</span>
+        </li>
+        <li>
+          <strong>Never accuses people or organizations</strong>
+          <span>Findings state neutrally what the governing language says and what the evidence record shows—never accusing individuals or organizations of wrongdoing.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="system-section">
+      <h2>Related systems &amp; writing</h2>
+      <div class="system-related-grid">
+        <a class="system-related-card" href="/systems/mercury">
+          <span class="rel-kicker"><span class="system-accent-dot is-mercury" aria-hidden="true"></span> System</span>
+          <strong>Mercury</strong>
+          <p>The deterministic governance and document-analysis engine that powers Athena's cited answers.</p>
+        </a>
+        <a class="system-related-card" href="/systems/and-or">
+          <span class="rel-kicker"><span class="system-accent-dot is-ao" aria-hidden="true"></span> System</span>
+          <strong>And<span class="sl">/</span>Or</strong>
+          <p>Private modular AI orchestration platform and software factory built around Nucleus.</p>
+        </a>
+        <a class="system-related-card" href="/writing/deterministic-checks-before-approval/">
+          <span class="rel-kicker">Writing · Example article</span>
+          <strong>Why deterministic checks come before human approval</strong>
+          <p>Why repeatable checks and explicit limits come before fluent prose.</p>
+        </a>
+        <a class="system-related-card" href="/writing/from-ssh-tunnels-to-device-owned-apis/">
+          <span class="rel-kicker">Writing · Example article</span>
+          <strong>From SSH Tunnels to Device-Owned APIs</strong>
+          <p>How operational testing clarifies boundaries, identity, and recovery in real systems.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+</BaseLayout>

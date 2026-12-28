@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { render } from 'astro:content';
+import { getPublishedWriting, formatDate, readingTimeFor } from '../../lib/writing';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedWriting();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+<BaseLayout
+  title={d.title + ' — RTS AI · Reagan Stewart'}
+  description={d.description}
+  kind="article"
+  ogType="article"
+  article={{ publishedDate: d.publishedDate, updatedDate: d.updatedDate, category: d.category }}
+  image={d.coverImage}
+  imageAlt={d.coverImage ? d.coverAlt : undefined}
+>
+<main id="main-content" class="article-page">
+  <article class="article">
+    <div class="article-col">
+      <a class="back-link mono" href="/writing"><span aria-hidden="true">&larr;</span> All writing</a>
+
+      <header class="article-head">
+        <div class="article-meta mono">
+          <span>{d.category}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={d.publishedDate.toISOString().slice(0, 10)}>{formatDate(d.publishedDate)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{readingTimeFor(post)}</span>
+        </div>
+        <h1>{d.title}</h1>
+        <p class="article-deck">{d.description}</p>
+        <p class="article-byline">By <span>Reagan Stewart</span>{d.updatedDate && <span class="article-updated mono"> · Updated {formatDate(d.updatedDate)}</span>}</p>
+      </header>
+
+      {d.example && (
+        <aside class="example-note" role="note" aria-label="Example placeholder">
+          <span class="example-badge">Example article · Placeholder</span>
+          <p>This is sample text that shows the article layout. It is not a published RTS AI piece and will be replaced before launch.</p>
+        </aside>
+      )}
+
+      {d.coverImage && (
+        <figure class="article-cover">
+          <img src={d.coverImage} alt={d.coverAlt ?? ''} width="1280" height="720" decoding="async">
+        </figure>
+      )}
+
+      <div class="article-body">
+        <Content />
+      </div>
+
+      <footer class="article-foot">
+        <div class="article-author">
+          <span class="rs-wrap" aria-hidden="true"><img class="rs-img rs-day" alt="" src="/brand/rts-mark-day.png" width="532" height="448"><img class="rs-img rs-night" alt="" src="/brand/rts-mark-night.png" width="532" height="448"></span>
+          <div>
+            <strong>Reagan Stewart</strong>
+            <span>RTS AI · Software design and development</span>
+          </div>
+        </div>
+        <a class="back-link mono" href="/writing"><span aria-hidden="true">&larr;</span> All writing</a>
+      </footer>
+    </div>
+  </article>
+</main>
+</BaseLayout>

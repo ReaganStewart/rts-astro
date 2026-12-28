@@ -1,0 +1,281 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SystemMark from '../../components/SystemMark.astro';
+---
+<BaseLayout
+  title="Mercury — Deterministic Governance &amp; Document-Analysis Engine · RTS AI"
+  description="Mercury is a deterministic governance and document-analysis engine that checks governing text against supporting records, producing repeatable cited evidence and flagging discrepancies."
+  kind="page"
+>
+<main id="main-content" class="system-page">
+  <div class="system-col">
+    <nav class="system-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#systems">Systems</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Mercury</span>
+    </nav>
+
+    <header class="system-hero-head">
+      <SystemMark system="mercury" size="header" />
+      <div class="system-accent-bar">
+        <span>Deterministic governance &amp; document-analysis engine</span>
+      </div>
+      <h1>Mercury</h1>
+      <p class="system-deck">
+        A deterministic document-analysis and governance engine. Mercury checks governing language against supporting records using explicit rules so the same inputs always produce the same cited evidence—and blocks output when support is missing or conflicting.
+      </p>
+
+      <div class="system-status-note is-mercury">
+        <span class="system-status-label">Status &amp; scope · Honest framing</span>
+        <p>
+          <strong>Demonstrated:</strong> Deterministic rule evaluation, structured citation extraction, repeatable evidence records, and discrepancy flagging across governing documents and operational logs.</p>
+        <p><strong>Illustrative:</strong> Sample rule flows on this page show how Mercury structures evidence and halts on conflicts.</p>
+        <p><strong>Future concepts:</strong> Additional domain rule packs and client-specific document schemas are tailored per engagement rather than sold as a generic off-the-shelf SaaS platform.
+        </p>
+      </div>
+    </header>
+
+    <section class="ui-frame is-mercury" aria-label="Illustrative Mercury deterministic document-analysis and evidence ledger view">
+      <div class="ui-frame-bar">
+        <span class="ui-frame-title">
+          <span class="system-accent-dot is-mercury" aria-hidden="true"></span>
+          <span>Mercury · Deterministic evidence workbench</span>
+        </span>
+        <span class="ui-frame-tag">Illustrative workflow view</span>
+      </div>
+
+      <div class="ui-frame-body">
+        <div class="ui-mercury-grid">
+          <div class="ui-pane">
+            <div class="ui-pane-label">Source document · Operating Policy Rev. 4</div>
+            <div class="ui-clause">
+              <span class="ui-clause-ref">Clause &sect; 4.2 · Required notice window</span>
+              <p>&ldquo;Written notice of any scheduled policy or fee revision must be delivered to affected parties at least 10 business days prior to the effective date.&rdquo;</p>
+            </div>
+            <div class="ui-clause">
+              <span class="ui-clause-ref">Clause &sect; 4.5 · Sign-off retention</span>
+              <p>&ldquo;Every approved revision must record the authorizing officer, date of sign-off, and reference log identifier.&rdquo;</p>
+            </div>
+          </div>
+
+          <div class="ui-pane">
+            <div class="ui-pane-label">Deterministic rule ledger · Run det-882a</div>
+            <div class="ui-ledger-item">
+              <div class="ui-ledger-top">
+                <strong>Rule R-04 · Notice window (&sect; 4.2)</strong>
+                <span class="ui-badge is-verified">Verified</span>
+              </div>
+              <p>Delivery log #118 recorded 14 business days before effective date. Citation bound to &sect; 4.2.</p>
+            </div>
+            <div class="ui-ledger-item">
+              <div class="ui-ledger-top">
+                <strong>Rule R-07 · Authorized sign-off (&sect; 4.5)</strong>
+                <span class="ui-badge is-verified">Verified</span>
+              </div>
+              <p>Sign-off record matches Policy Rev. 4 and log #118. Citation bound to &sect; 4.5.</p>
+            </div>
+            <div class="ui-ledger-item is-failure">
+              <div class="ui-ledger-top">
+                <strong>Rule R-09 · Exception approval</strong>
+                <span class="ui-badge is-failure">Output held</span>
+              </div>
+              <p><strong>Flagged discrepancy:</strong> Missing supporting clause in Rev. 4 for expedited waiver. Unverified claim blocked from downstream output.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui-frame-foot">
+        <span>Deterministic check: sha256:9f2c&hellip;41a</span>
+        <span>2 verified · 1 discrepancy held</span>
+      </div>
+    </section>
+
+    <section class="system-section">
+      <h2>What it is</h2>
+      <p>
+        Language models are fluent, not deterministic. When a business needs to know whether a procedure, policy, or record actually matches its governing documents, "usually right" is not good enough.
+      </p>
+      <p>
+        Mercury separates measurement from conversation. It ingests source documents and supporting records, evaluates them against explicit rules, binds every finding to exact citations, and hands a structured evidence record to downstream interfaces like <a href="/systems/athena">Athena</a>.
+      </p>
+    </section>
+
+    <section class="system-section">
+      <h2>How it works</h2>
+      <div class="system-spec-grid">
+        <div class="system-spec-card">
+          <h3>Source document intake</h3>
+          <p>Governing documents, amendments, and operational logs are normalized with stable section identifiers so every claim traces back to a verifiable source span.</p>
+        </div>
+        <div class="system-spec-card">
+          <h3>Deterministic rule evaluation</h3>
+          <p>Explicit rules compare required conditions against recorded facts without stochastic improvisation—running the same inputs twice produces the exact same output.</p>
+        </div>
+        <div class="system-spec-card">
+          <h3>Structured citation extraction</h3>
+          <p>Every verified finding carries its governing clause, supporting record reference, and evaluation state so a human reviewer can inspect the exact source in seconds.</p>
+        </div>
+        <div class="system-spec-card">
+          <h3>Discrepancy &amp; gap blocking</h3>
+          <p>When a required record is missing or two documents contradict each other, Mercury flags the discrepancy explicitly and blocks unverified conclusions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="system-section">
+      <h2>Verified path and failure path</h2>
+      <p>
+        Mercury never fills in missing records with plausible-sounding prose. If the governing text and the supporting evidence do not line up, the engine halts on a flagged discrepancy rather than emitting a fabricated pass.
+      </p>
+
+      <figure class="system-diagram">
+        <!-- Desktop SVG (viewBox 736x312) -->
+        <svg class="diagram-svg diagram-desktop" viewBox="0 0 736 312" role="img" aria-label="Mercury pipeline diagram showing Source document intake to Deterministic rules and citation extraction, branching to Verified evidence record on match or Flagged discrepancy and blocked output on missing support or conflicting record">
+          <defs>
+            <marker id="mc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--border-ctrl)" />
+            </marker>
+            <marker id="mc-pass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--status-verified)" />
+            </marker>
+            <marker id="mc-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--status-failure)" />
+            </marker>
+            <marker id="mc-attn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--status-attention)" />
+            </marker>
+          </defs>
+
+          <text x="12" y="24" class="dg-kicker">MERCURY · DETERMINISTIC ANALYSIS PIPELINE</text>
+
+          <rect x="12" y="52" width="168" height="88" rx="8" fill="var(--bg)" stroke="var(--border-ctrl)" stroke-width="1.4" />
+          <text x="26" y="82" font-size="14" font-weight="600" fill="var(--text)">Source document</text>
+          <text x="26" y="101" font-size="14" font-weight="600" fill="var(--text)">intake</text>
+          <text x="26" y="122" font-size="13" fill="var(--muted)">Rules &amp; records</text>
+
+          <line x1="180" y1="96" x2="210" y2="96" stroke="var(--border-ctrl)" stroke-width="1.5" marker-end="url(#mc-arr)" />
+
+          <rect x="214" y="48" width="224" height="96" rx="8" fill="var(--bg)" stroke="var(--mercury-edge)" stroke-width="1.6" />
+          <text x="228" y="78" font-size="14" font-weight="600" fill="var(--text)">Deterministic rules &amp;</text>
+          <text x="228" y="98" font-size="14" font-weight="600" fill="var(--text)">citation extraction</text>
+          <text x="228" y="122" font-size="13" fill="var(--muted)">Repeatable clause-to-record check</text>
+
+          <!-- Verified path (green) -->
+          <line x1="438" y1="88" x2="486" y2="88" stroke="var(--status-verified)" stroke-width="1.75" marker-end="url(#mc-pass)" />
+          <text x="444" y="76" font-size="13" font-weight="600" fill="var(--status-verified)">CITED</text>
+
+          <rect x="490" y="44" width="234" height="100" rx="8" fill="var(--status-verified-bg)" stroke="var(--status-verified)" stroke-width="1.5" />
+          <text x="504" y="72" font-size="13" font-weight="600" fill="var(--status-verified)">VERIFIED PATH</text>
+          <text x="504" y="96" font-size="14" font-weight="600" fill="var(--text)">Verified evidence record</text>
+          <text x="504" y="118" font-size="13" fill="var(--muted)">Exact clause + supporting span</text>
+
+          <!-- Failure path (red + amber) -->
+          <path d="M 326 144 L 326 236 L 486 236" fill="none" stroke="var(--status-failure)" stroke-width="1.75" marker-end="url(#mc-fail)" />
+          <rect x="196" y="176" width="260" height="32" rx="6" fill="var(--status-attention-bg)" stroke="var(--status-attention)" stroke-width="1.2" />
+          <text x="210" y="197" font-size="13" font-weight="600" fill="var(--status-attention)">Missing support / conflicting record</text>
+
+          <rect x="490" y="190" width="234" height="96" rx="8" fill="var(--status-failure-bg)" stroke="var(--status-failure)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="504" y="218" font-size="13" font-weight="600" fill="var(--status-failure)">FAILURE PATH · BLOCKED</text>
+          <text x="504" y="241" font-size="14" font-weight="600" fill="var(--text)">Flagged discrepancy</text>
+          <text x="504" y="263" font-size="13" fill="var(--muted)">Output blocked; gap surfaced</text>
+        </svg>
+
+        <!-- Mobile SVG (viewBox 326x488) -->
+        <svg class="diagram-svg diagram-mobile" viewBox="0 0 326 488" role="img" aria-label="Mercury pipeline diagram showing Source document intake to Deterministic rules and citation extraction, branching to Verified evidence record on match or Flagged discrepancy and blocked output on missing support or conflicting record">
+          <defs>
+            <marker id="mc-m-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--border-ctrl)" />
+            </marker>
+            <marker id="mc-m-pass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--status-verified)" />
+            </marker>
+            <marker id="mc-m-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--status-failure)" />
+            </marker>
+          </defs>
+
+          <text x="10" y="22" font-size="13" font-family="var(--font-mono)" fill="var(--muted)">MERCURY · ANALYSIS PIPELINE</text>
+
+          <rect x="10" y="36" width="306" height="60" rx="8" fill="var(--bg)" stroke="var(--border-ctrl)" stroke-width="1.3" />
+          <text x="24" y="61" font-size="14" font-weight="600" fill="var(--text)">1. Source document intake</text>
+          <text x="24" y="82" font-size="13" fill="var(--muted)">Governing text &amp; supporting records</text>
+
+          <line x1="163" y1="96" x2="163" y2="120" stroke="var(--border-ctrl)" stroke-width="1.5" marker-end="url(#mc-m-arr)" />
+
+          <rect x="10" y="124" width="306" height="68" rx="8" fill="var(--bg)" stroke="var(--mercury-edge)" stroke-width="1.5" />
+          <text x="24" y="150" font-size="14" font-weight="600" fill="var(--text)">2. Deterministic rules &amp; citations</text>
+          <text x="24" y="172" font-size="13" fill="var(--muted)">Repeatable clause-to-record evaluation</text>
+
+          <line x1="163" y1="192" x2="163" y2="216" stroke="var(--status-verified)" stroke-width="1.6" marker-end="url(#mc-m-pass)" />
+
+          <rect x="10" y="220" width="306" height="74" rx="8" fill="var(--status-verified-bg)" stroke="var(--status-verified)" stroke-width="1.5" />
+          <text x="24" y="244" font-size="13" font-weight="600" fill="var(--status-verified)">VERIFIED PATH · EVIDENCE COMPLETE</text>
+          <text x="24" y="266" font-size="14" font-weight="600" fill="var(--text)">Verified evidence record</text>
+          <text x="24" y="284" font-size="13" fill="var(--muted)">Exact clause &amp; supporting citation</text>
+
+          <rect x="10" y="312" width="306" height="44" rx="6" fill="var(--status-attention-bg)" stroke="var(--status-attention)" stroke-width="1.2" />
+          <text x="24" y="339" font-size="13" font-weight="600" fill="var(--status-attention)">If support is missing or conflicting:</text>
+
+          <line x1="163" y1="356" x2="163" y2="380" stroke="var(--status-failure)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#mc-m-fail)" />
+
+          <rect x="10" y="384" width="306" height="84" rx="8" fill="var(--status-failure-bg)" stroke="var(--status-failure)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="24" y="408" font-size="13" font-weight="600" fill="var(--status-failure)">FAILURE PATH · OUTPUT BLOCKED</text>
+          <text x="24" y="431" font-size="14" font-weight="600" fill="var(--text)">Flagged discrepancy</text>
+          <text x="24" y="452" font-size="13" fill="var(--muted)">Conflict surfaced; no guessed answer</text>
+        </svg>
+
+        <figcaption>
+          Mercury emits a verified evidence record only when governing rules and supporting records align with exact citations. Missing support or conflicting documents trigger an explicit discrepancy flag and block downstream output.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="system-section">
+      <h2>Boundaries &amp; guarantees</h2>
+      <ul class="system-boundaries">
+        <li>
+          <strong>Repeatable by design</strong>
+          <span>Identical governing documents and logs produce identical findings every time—no temperature drift or silent rewording.</span>
+        </li>
+        <li>
+          <strong>No citation, no finding</strong>
+          <span>Every assertion is anchored to a source section and record span so reviewers verify the document itself, not a summary.</span>
+        </li>
+        <li>
+          <strong>Explicit unknowns</strong>
+          <span>Incomplete or contradictory records stay visibly blocked rather than smoothed over into confident-sounding prose.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="system-section">
+      <h2>Related systems &amp; writing</h2>
+      <div class="system-related-grid">
+        <a class="system-related-card" href="/systems/athena">
+          <span class="rel-kicker"><span class="system-accent-dot is-athena" aria-hidden="true"></span> System</span>
+          <strong>Athena</strong>
+          <p>Conversational interface powered by Mercury that explains cited findings within strict boundaries.</p>
+        </a>
+        <a class="system-related-card" href="/systems/and-or">
+          <span class="rel-kicker"><span class="system-accent-dot is-ao" aria-hidden="true"></span> System</span>
+          <strong>And<span class="sl">/</span>Or</strong>
+          <p>Private modular AI orchestration platform and software factory built around Nucleus.</p>
+        </a>
+        <a class="system-related-card" href="/writing/deterministic-checks-before-approval/">
+          <span class="rel-kicker">Writing · Example article</span>
+          <strong>Why deterministic checks come before human approval</strong>
+          <p>Why repeatable mechanical checks belong ahead of human judgment in governed workflows.</p>
+        </a>
+        <a class="system-related-card" href="/writing/from-ssh-tunnels-to-device-owned-apis/">
+          <span class="rel-kicker">Writing · Example article</span>
+          <strong>From SSH Tunnels to Device-Owned APIs</strong>
+          <p>Maturing local infrastructure through real operational testing and explicit boundaries.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+</BaseLayout>

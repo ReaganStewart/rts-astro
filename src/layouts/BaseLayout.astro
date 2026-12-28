@@ -1,0 +1,274 @@
+---
+import '../styles/site.css';
+import '../styles/writing.css';
+import '../styles/systems.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** 'home' emits Person JSON-LD; 'article' emits Article + Person; 'page' emits WebPage. */
+  kind?: 'home' | 'page' | 'article';
+  ogType?: 'website' | 'article';
+  article?: {
+    publishedDate: Date;
+    updatedDate?: Date;
+    category: string;
+  };
+  noindex?: boolean;
+  /** Optional social/structured-data image path (e.g. an article cover). Falls back to the RS mark. */
+  image?: string;
+  imageAlt?: string;
+}
+
+const { title, description, kind = 'page', ogType = 'website', article, noindex = false, image, imageAlt } = Astro.props;
+
+const site = Astro.site ?? new URL('https://reaganstewart.com');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image ?? '/brand/rts-mark-day.png', site).href;
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+const person = {
+  '@type': 'Person',
+  '@id': new URL('/#reagan-stewart', site).href,
+  name: 'Reagan Stewart',
+  alternateName: 'Reagan Taylor Stewart',
+  url: new URL('/', site).href,
+  email: 'mailto:reagan@reaganstewart.com',
+  jobTitle: 'Software designer and developer',
+  worksFor: { '@type': 'Organization', name: 'RTS AI', url: new URL('/', site).href },
+};
+
+let jsonLd: Record<string, unknown>;
+if (kind === 'home') {
+  jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      person,
+      {
+        '@type': 'WebSite',
+        '@id': new URL('/#website', site).href,
+        name: 'RTS AI',
+        url: new URL('/', site).href,
+        publisher: { '@id': person['@id'] },
+      },
+    ],
+  };
+} else if (kind === 'article' && article) {
+  jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: title.replace(" — RTS AI · Reagan Stewart", ''),
+        description,
+        datePublished: iso(article.publishedDate),
+        ...(article.updatedDate ? { dateModified: iso(article.updatedDate) } : { dateModified: iso(article.publishedDate) }),
+        articleSection: article.category,
+        mainEntityOfPage: canonical,
+        image: ogImage,
+        author: { '@id': person['@id'] },
+        publisher: { '@id': person['@id'] },
+      },
+      person,
+    ],
+  };
+} else {
+  jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: canonical,
+    publisher: { '@id': person['@id'] },
+  };
+}
+
+const path = Astro.url.pathname;
+const onWriting = path === '/writing' || path.startsWith('/writing/');
+const onSystems = path === '/systems' || path.startsWith('/systems/');
+const home = (hash: string) => (path === '/' ? hash : '/' + hash);
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta name="author" content="Reagan Stewart">
+<meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
+
+<meta property="og:site_name" content="RTS AI">
+<meta property="og:type" content={ogType}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+{imageAlt && <meta property="og:image:alt" content={imageAlt}>}
+<meta property="og:locale" content="en_US">
+{kind === 'article' && article && <meta property="article:published_time" content={iso(article.publishedDate)}>}
+{kind === 'article' && article?.updatedDate && <meta property="article:modified_time" content={iso(article.updatedDate)}>}
+{kind === 'article' && <meta property="article:author" content="Reagan Stewart">}
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+{imageAlt && <meta name="twitter:image:alt" content={imageAlt}>}
+
+<link rel="alternate" type="application/rss+xml" title="RTS AI · Writing" href={new URL('/rss.xml', site).href}>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+
+<script is:inline>
+(function(){
+  try {
+    var saved = localStorage.getItem('rts-theme');
+    var pref = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'night' : 'day';
+    var theme = (saved === 'day' || saved === 'night') ? saved : pref;
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {}
+})();
+</script>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand-link" href="/" aria-label="RTS AI — Reagan Taylor Stewart">
+      <span class="rs-wrap" aria-hidden="true"><img class="rs-img rs-day" alt="" src="/brand/rts-mark-day.png" width="532" height="448"><img class="rs-img rs-night" alt="" src="/brand/rts-mark-night.png" width="532" height="448"></span>
+      <span class="rts-wm">RTS <i>AI</i></span>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-person">Reagan Taylor Stewart</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href={home('#how-i-work')}>How I work</a>
+      <a href={home('#systems')} aria-current={onSystems ? 'page' : undefined}>Systems</a>
+      <a href={home('#about')}>About</a>
+      <a href="/writing" aria-current={onWriting ? 'page' : undefined}>Writing</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to night mode" aria-pressed="false">
+        <svg class="ico theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <a class="btn btn-primary header-cta-desktop" href={home('#contact')}>Start a conversation</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav aria-label="Mobile navigation">
+      <a href={home('#how-i-work')}>How I work</a>
+      <a href={home('#systems')} aria-current={onSystems ? 'page' : undefined}>Systems</a>
+      <a href={home('#about')}>About</a>
+      <a href="/writing" aria-current={onWriting ? 'page' : undefined}>Writing</a>
+      <a class="btn btn-primary" href={home('#contact')}>Start a conversation</a>
+    </nav>
+  </div>
+</header>
+
+<slot />
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="rs-wrap" aria-hidden="true"><img class="rs-img rs-day" alt="" src="/brand/rts-mark-day.png" width="532" height="448"><img class="rs-img rs-night" alt="" src="/brand/rts-mark-night.png" width="532" height="448"></span>
+      <span class="rts-wm" style="font-size:1rem">RTS <i>AI</i></span>
+      <span aria-hidden="true">·</span>
+      <span>Reagan Taylor Stewart</span>
+      <span aria-hidden="true">·</span>
+      <span class="mono">ReaganStewart.com</span>
+    </div>
+    <div class="footer-links">
+      <a href="/writing">Writing</a>
+      <span aria-hidden="true">·</span>
+      <a href="/rss.xml">RSS</a>
+      <span aria-hidden="true">·</span>
+      <a href="/systems/and-or">And<span class="sl">/</span>Or</a>
+      <span aria-hidden="true">·</span>
+      <a href="/systems/mercury">Mercury</a>
+      <span aria-hidden="true">·</span>
+      <a href="/systems/athena">Athena</a>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var menuBtn = document.getElementById('menu-toggle');
+  var drawer = document.getElementById('mobile-drawer');
+
+  function syncThemeBtn() {
+    var isNight = root.getAttribute('data-theme') === 'night';
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(isNight));
+      themeBtn.setAttribute('aria-label', isNight ? 'Switch to day mode' : 'Switch to night mode');
+    }
+  }
+  syncThemeBtn();
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'night' ? 'day' : 'night';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('rts-theme', next); } catch (e) {}
+      syncThemeBtn();
+    });
+  }
+
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener('click', function () {
+      var open = drawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        drawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        drawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.focus();
+      }
+    });
+  }
+
+  // Copy email helper
+  var copyBtn = document.getElementById('copy-email');
+  var copyStatus = document.getElementById('copy-status');
+  if (copyBtn && copyStatus) {
+    copyBtn.addEventListener('click', function () {
+      var addr = copyBtn.getAttribute('data-email') || 'reagan@reaganstewart.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function () {
+          copyStatus.textContent = 'Copied ' + addr;
+        }, function () {
+          copyStatus.textContent = addr;
+        });
+      } else {
+        copyStatus.textContent = addr;
+      }
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
