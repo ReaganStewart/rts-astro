@@ -1515,3 +1515,46 @@ html[data-theme="night"] .theme-ico-moon { display: none; }
   .pillar h3 { display: block; }
   .guardrail-item strong { display: block; }
 }
+
+/*IMAGE SVG CODE REAGAN IS ADDING
+
+ */
+:root {
+  /* Quiet gray-scale surface & ink tokens (no pure #fff / #000 halo) */
+  --svg-surface: var(--color-surface-subtle, #e9edf1);
+  --svg-surface-elevated: var(--color-surface-card, #f1f4f7);
+  --svg-grid-line: var(--color-border-subtle, #cfd7df);
+  --svg-line: var(--color-border-strong, #6b7785);
+  --svg-ink: var(--color-text-primary, #1f2933);
+  --svg-ink-muted: var(--color-text-muted, #52606d);
+  --svg-accent: var(--color-accent, #1b365d); /* deep navy architectural anchor */
+  --svg-font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+
+.diagram-frame {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--svg-surface);
+  border: 1px solid var(--svg-grid-line);
+}
+
+.diagram-frame .line-thin { stroke: var(--svg-grid-line); stroke-width: 1; fill: none; }
+.diagram-frame .line-base { stroke: var(--svg-line); stroke-width: 1.25; fill: none; }
+.diagram-frame .line-accent { stroke: var(--svg-accent); stroke-width: 1.75; fill: none; }
+.diagram-frame .node { fill: var(--svg-surface-elevated); stroke: var(--svg-line); stroke-width: 1.25; }
+.diagram-frame .node-accent { fill: var(--svg-surface-elevated); stroke: var(--svg-accent); stroke-width: 1.75; }
+.diagram-frame .label {
+  font-family: var(--svg-font-mono);
+  font-size: 10px;
+  fill: var(--svg-ink-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.diagram-frame .label-strong {
+  font-family: var(--svg-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--svg-ink);
+  letter-spacing: 0.04em;
+}

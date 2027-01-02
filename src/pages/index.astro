@@ -34,11 +34,11 @@ const recent = (await getPublishedWriting()).slice(0, 3);
 
       <figure class="hero-plate">
         <div class="hero-plate-frame hero-spread-frame">
-<svg
-            class="hero-spread diagram hero-spread-desktop"
-            viewBox="0 0 640 420"
-            role="img"
-            aria-labelledby="hero-spread-title hero-spread-desc"
+          <svg
+              class="hero-spread diagram"
+              viewBox="0 0 640 420"
+              role="img"
+              aria-labelledby="hero-spread-title hero-spread-desc"
           >
             <title id="hero-spread-title">Software laid out like a magazine spread in progress</title>
             <desc id="hero-spread-desc">An editorial drafting plate on a fine grid with registration marks: three overlapping paste-up sheets showing an interface layout grid, an evidence ledger with a verified row and a flagged discrepancy, and an approval gate where a deterministic check is halted and the human sign-off is still open, each tied to its part by a fine leader line.</desc>
@@ -60,11 +60,6 @@ const recent = (await getPublishedWriting()).slice(0, 3);
               <path d="M610 30 H600 M610 30 V40" />
               <path d="M30 390 H40 M30 390 V380" />
               <path d="M610 390 H600 M610 390 V380" />
-            </g>
-
-            <g stroke="var(--id-slate)" stroke-width="1" opacity="0.55">
-              <path d="M48 24 V28 M56 24 V28 M64 24 V28 M72 24 V28 M80 22 V28 M88 24 V28 M96 24 V28 M104 24 V28 M112 24 V28 M120 22 V28 M128 24 V28 M136 24 V28 M144 24 V28 M152 24 V28 M160 22 V28 M168 24 V28 M176 24 V28 M184 24 V28 M192 24 V28 M200 22 V28 M208 24 V28 M216 24 V28 M224 24 V28 M232 24 V28 M240 22 V28 M248 24 V28 M256 24 V28 M264 24 V28 M272 24 V28 M280 22 V28 M288 24 V28 M296 24 V28 M304 24 V28 M312 24 V28 M320 22 V28 M328 24 V28 M336 24 V28 M344 24 V28 M352 24 V28 M360 22 V28 M368 24 V28 M376 24 V28 M384 24 V28 M392 24 V28 M400 22 V28 M408 24 V28 M416 24 V28 M424 24 V28 M432 24 V28 M440 22 V28 M448 24 V28 M456 24 V28 M464 24 V28 M472 24 V28 M480 22 V28 M488 24 V28 M496 24 V28 M504 24 V28 M512 24 V28 M520 22 V28 M528 24 V28 M536 24 V28 M544 24 V28 M552 24 V28 M560 22 V28 M568 24 V28 M576 24 V28 M584 24 V28 M592 24 V28" />
-              <path d="M24 56 H28 M24 64 H28 M24 72 H28 M24 80 H28 M22 88 H28 M24 96 H28 M24 104 H28 M24 112 H28 M24 120 H28 M22 128 H28 M24 136 H28 M24 144 H28 M24 152 H28 M24 160 H28 M22 168 H28 M24 176 H28 M24 184 H28 M24 192 H28 M24 200 H28 M22 208 H28 M24 216 H28 M24 224 H28 M24 232 H28 M24 240 H28 M22 248 H28 M24 256 H28 M24 264 H28 M24 272 H28 M24 280 H28 M22 288 H28 M24 296 H28 M24 304 H28 M24 312 H28 M24 320 H28 M22 328 H28 M24 336 H28 M24 344 H28 M24 352 H28 M24 360 H28" />
             </g>
 
             <g stroke="var(--id-slate)" stroke-width="1" fill="none" opacity="0.75">
@@ -205,137 +200,6 @@ const recent = (await getPublishedWriting()).slice(0, 3);
               <text class="hs-t hs-label" x="40" y="404">03 · DETERMINISTIC CHECK</text>
               <text class="hs-t hs-label" x="400" y="404">04 · HUMAN GATE</text>
             </g>
-
-            <!-- Dimension line -->
-            <g stroke="var(--id-slate)" stroke-width="1" opacity="0.8">
-              <path d="M44 330 V342 M334 330 V342" />
-              <path d="M44 336 H334" />
-              <path d="M50 333 L44 336 L50 339 M328 333 L334 336 L328 339" fill="none" />
-            </g>
-            <rect x="166" y="328" width="48" height="16" fill="var(--bg)" />
-            <text class="hs-t hs-small hs-dim" x="190" y="340" text-anchor="middle">12 COL</text>
-          </svg>
-
-          <svg
-            class="hero-spread diagram hero-spread-mobile"
-            viewBox="0 0 360 330"
-            role="img"
-            aria-labelledby="hero-spread-title-m hero-spread-desc-m"
-          >
-            <title id="hero-spread-title-m">Software laid out like a magazine spread in progress</title>
-            <desc id="hero-spread-desc-m">An editorial drafting plate on a fine grid with registration marks: three overlapping paste-up sheets showing an interface layout grid, an evidence ledger with a verified row and a flagged discrepancy, and an approval gate where a deterministic check is halted and the human sign-off is still open, each tied to its part by a fine leader line.</desc>
-            <defs>
-              <pattern id="hs-dots-m" width="12" height="12" patternUnits="userSpaceOnUse">
-                <circle cx="6" cy="6" r="0.7" fill="var(--id-slate)" opacity="0.32" />
-              </pattern>
-            </defs>
-
-            <rect x="0.5" y="0.5" width="359" height="329" fill="var(--bg)" />
-            <rect x="0" y="0" width="360" height="330" fill="url(#hs-dots-m)" />
-
-            <g stroke="var(--id-slate)" stroke-width="1" fill="none" opacity="0.8">
-              <path d="M10 4 V16 M4 10 H16" />
-              <path d="M350 4 V16 M344 10 H356" />
-              <path d="M10 314 V326 M4 320 H16" />
-              <path d="M350 314 V326 M344 320 H356" />
-            </g>
-            <g stroke="var(--id-slate)" stroke-width="1" opacity="0.5">
-              <path d="M28 18 V22 M36 18 V22 M44 17 V22 M52 18 V22 M60 18 V22 M68 17 V22 M76 18 V22 M84 18 V22 M92 17 V22 M100 18 V22 M108 18 V22 M116 17 V22 M124 18 V22 M132 18 V22 M140 17 V22 M148 18 V22 M156 18 V22 M164 17 V22 M172 18 V22 M180 18 V22 M188 17 V22 M196 18 V22 M204 18 V22 M212 17 V22 M220 18 V22 M228 18 V22 M236 17 V22 M244 18 V22 M252 18 V22 M260 17 V22 M268 18 V22 M276 18 V22 M284 17 V22 M292 18 V22 M300 18 V22 M308 17 V22 M316 18 V22 M324 18 V22 M332 17 V22" />
-            </g>
-
-            <!-- SHEET 01 -->
-            <g>
-              <rect x="20" y="56" width="176" height="150" fill="var(--surface)" stroke="var(--border-ctrl)" stroke-width="1" />
-              <text class="hs-t hs-title" x="28" y="74">01 · INTERFACE</text>
-              <path d="M20 82 H196" stroke="var(--border-deco)" stroke-width="1" />
-              <g stroke="var(--id-ao)" stroke-width="1" opacity="0.85" stroke-dasharray="3 3">
-                <path d="M70 86 V202" />
-                <path d="M132 86 V202" />
-              </g>
-              <rect x="28" y="90" width="160" height="16" fill="var(--raised)" stroke="var(--border-deco)" stroke-width="1" />
-              <rect x="33" y="95" width="6" height="6" fill="var(--id-ao)" />
-              <path d="M45 98 H76" stroke="var(--text)" stroke-width="2" />
-              <rect x="28" y="112" width="36" height="86" fill="var(--bg)" stroke="var(--border-deco)" stroke-width="1" />
-              <path d="M33 122 H59 M33 131 H55 M33 140 H58" stroke="var(--muted)" stroke-width="1.25" opacity="0.8" />
-              <path d="M72 118 H126" stroke="var(--text)" stroke-width="2.5" />
-              <path d="M72 127 H116" stroke="var(--muted)" stroke-width="1.25" opacity="0.75" />
-              <g fill="var(--bg)" stroke="var(--border-ctrl)" stroke-width="1">
-                <rect x="72" y="138" width="56" height="28" />
-                <rect x="132" y="138" width="56" height="28" />
-                <rect x="72" y="170" width="56" height="28" />
-                <rect x="132" y="170" width="56" height="28" />
-              </g>
-              <g fill="var(--raised)">
-                <rect x="77" y="143" width="22" height="8" />
-                <rect x="137" y="143" width="22" height="8" />
-                <rect x="77" y="175" width="22" height="8" />
-                <rect x="137" y="175" width="22" height="8" />
-              </g>
-              <g stroke="var(--muted)" stroke-width="1.1" opacity="0.75">
-                <path d="M77 157 H122 M137 157 H182 M77 189 H122 M137 189 H182" />
-              </g>
-            </g>
-
-            <!-- SHEET 02 -->
-            <g>
-              <rect x="150" y="92" width="192" height="118" fill="var(--surface)" stroke="var(--border-ctrl)" stroke-width="1" />
-              <text class="hs-t hs-title" x="158" y="110">02 · EVIDENCE</text>
-              <path d="M150 118 H342" stroke="var(--border-deco)" stroke-width="1" />
-
-              <path d="M158 132 H214" stroke="var(--muted)" stroke-width="1.5" opacity="0.8" />
-              <path d="M262 127 V137 M262 127 H267 M262 137 H267" stroke="var(--id-slate)" stroke-width="1" fill="none" />
-              <text class="hs-t hs-small" x="272" y="136">§ 2.1</text>
-
-              <rect x="154" y="142" width="184" height="22" fill="var(--status-verified-bg)" />
-              <rect x="154" y="142" width="3" height="22" fill="var(--status-verified)" />
-              <path d="M158 153 H210" stroke="var(--text)" stroke-width="1.5" opacity="0.85" />
-              <path d="M262 148 V158 M262 148 H267 M262 158 H267" stroke="var(--id-slate)" stroke-width="1" fill="none" />
-              <text class="hs-t hs-small" x="272" y="157">§ 3.4</text>
-              <circle cx="326" cy="153" r="5.5" fill="none" stroke="var(--status-verified)" stroke-width="1.25" />
-              <path d="M323.2 153 L325.4 155.2 L329 150.8" fill="none" stroke="var(--status-verified)" stroke-width="1.5" />
-
-              <rect x="154" y="166" width="184" height="22" fill="var(--status-failure-bg)" />
-              <rect x="154" y="166" width="3" height="22" fill="var(--status-failure)" />
-              <path d="M158 177 H216" stroke="var(--text)" stroke-width="1.5" opacity="0.85" />
-              <path d="M262 172 V182 M262 172 H267 M262 182 H267" stroke="var(--status-failure)" stroke-width="1" fill="none" />
-              <text class="hs-t hs-small hs-fail" x="272" y="181">§ 4.2</text>
-              <path d="M323 174 L329 180 M329 174 L323 180" stroke="var(--status-failure)" stroke-width="1.5" />
-
-              <path d="M158 200 H206" stroke="var(--muted)" stroke-width="1.5" opacity="0.8" />
-              <path d="M262 195 V205 M262 195 H267 M262 205 H267" stroke="var(--id-slate)" stroke-width="1" fill="none" />
-              <text class="hs-t hs-small" x="272" y="204">§ 5.0</text>
-            </g>
-
-            <!-- SHEET 03 -->
-            <g>
-              <rect x="176" y="214" width="166" height="76" fill="var(--surface)" stroke="var(--border-ctrl)" stroke-width="1" />
-              <rect x="176" y="214" width="166" height="3" fill="var(--id-ao)" />
-              <text class="hs-t hs-title" x="184" y="234">03 · APPROVAL GATE</text>
-              <path d="M176 240 H342" stroke="var(--border-deco)" stroke-width="1" />
-              <circle cx="191" cy="256" r="5.5" fill="none" stroke="var(--status-failure)" stroke-width="1.25" />
-              <path d="M188.6 253.6 L193.4 258.4 M193.4 253.6 L188.6 258.4" stroke="var(--status-failure)" stroke-width="1.5" />
-              <text class="hs-t hs-small hs-fail" x="203" y="260">Check halted</text>
-              <rect x="185" y="268" width="12" height="12" fill="none" stroke="var(--text)" stroke-width="1.25" />
-              <text class="hs-t hs-small" x="203" y="278">Sign-off open</text>
-            </g>
-
-            <!-- Leaders -->
-            <g fill="none" stroke-width="1">
-              <polyline points="112,40 112,48 60,48 60,56" stroke="var(--id-slate)" />
-              <polyline points="236,40 236,84 222,84 222,92" stroke="var(--id-slate)" />
-              <polyline points="96,306 96,256 170,256 176,256" stroke="var(--id-slate)" />
-              <polyline points="318,306 318,296 330,296 330,290" stroke="var(--id-ao)" />
-            </g>
-            <g>
-              <circle cx="60" cy="58" r="2.6" fill="var(--bg)" stroke="var(--id-slate)" stroke-width="1.25" />
-              <circle cx="222" cy="94" r="2.6" fill="var(--bg)" stroke="var(--id-slate)" stroke-width="1.25" />
-              <circle cx="178" cy="256" r="2.8" fill="var(--status-failure)" />
-              <circle cx="330" cy="290" r="2.6" fill="var(--id-ao)" />
-            </g>
-            <text class="hs-t hs-label" x="22" y="40">01 · LAYOUT GRID</text>
-            <text class="hs-t hs-label" x="196" y="40">02 · EVIDENCE LEDGER</text>
-            <text class="hs-t hs-label" x="22" y="318">03 · DETERMINISTIC CHECK</text>
-            <text class="hs-t hs-label" x="222" y="318" text-anchor="start">04 · HUMAN GATE</text>
           </svg>
         </div>
       </figure>
